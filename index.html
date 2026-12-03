@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="purr-host" content="https://voicebear-lunchbox.tail97ac27.ts.net/api/predict"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,"><title>摸摸猫</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:white;color:#1e1c18}body{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
@@ -606,7 +606,9 @@ const CatRig = (() => {
       sound.update(out,(touch||tap||comfort>.035)?clamp01((clamp01(out[0])+clamp01(out[1])+comfort)*4):0);
       return true;
     }
-    if(!local&&location.protocol!=='file:'&&!params.has('pocket')){
+    if(local && hostURL && location.protocol==='https:' && !params.has('pocket')){
+      fallback('');
+    }else if(!local&&location.protocol!=='file:'&&!params.has('pocket')){
       if(hostURL && params.has('host'))fallback('');
       else if(navigator.gpu){
         try{
